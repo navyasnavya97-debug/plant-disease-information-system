@@ -3,7 +3,13 @@ DISEASE_RULES = {
     "concentric rings": "Tomato Early Blight",
     "water-soaked lesions": "Potato Late Blight",
     "white mold": "Potato Late Blight",
-    "diamond lesions": "Rice Blast"
+    "diamond lesions": "Rice Blast",
+    "orange-brown pustules": "Wheat Leaf Rust",
+    "powdery": "Cucumber Powdery Mildew",
+    "scabby": "Apple Apple Scab",
+    "cigar-shaped": "Corn Northern Leaf Blight",
+    "vascular strands": "Banana Panama Disease",
+    "water-soaked spots": "Chili Bacterial Leaf Spot"
 }
 
 def identify_disease(symptom: str) -> str:

@@ -4,43 +4,223 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plant Disease Information System</title>
+  <meta name="theme-color" content="#1f7a45" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Plant Disease Information System</h1>
-    <p>Search crop diseases, symptoms, and treatments.</p>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AgriCare home">
+      <span class="brand-mark" aria-hidden="true">🌿</span>
+      <span>Agri<span>Care</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="active" href="#">Disease guide</a>
+      <a href="#about">About</a>
+    </nav>
   </header>
-  <main>
-    <input type="text" id="searchInput" placeholder="Search crop, disease, or symptom..." />
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Plant health resource</span>
+        <h1>Know the symptoms.<br /><em>Protect your crops.</em></h1>
+        <p>Search common plant diseases, understand symptoms, and find practical treatment and prevention guidance.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="leaf leaf-one"></div>
+        <div class="leaf leaf-two"></div>
+        <div class="hero-badge"><strong>9</strong><span>Crop guides</span></div>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="Disease search">
+      <label for="searchInput">Search the disease library</label>
+      <div class="search-row">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput" placeholder="Try “yellow leaves”, “rice”, or “fungus”..." autocomplete="off" />
+        <button id="clearSearch" type="button" hidden>Clear</button>
+      </div>
+      <div class="quick-filters" aria-label="Quick filters">
+        <button class="filter active" type="button" data-filter="">All crops</button>
+        <button class="filter" type="button" data-filter="tomato potato">Vegetables</button>
+        <button class="filter" type="button" data-filter="rice wheat corn">Cereals</button>
+        <button class="filter" type="button" data-filter="apple banana cucumber chili">Fruits & others</button>
+      </div>
+    </section>
+
+    <section class="library" id="diseaseLibrary">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Disease library</span>
+          <h2>Common crop conditions</h2>
+        </div>
+        <p><strong id="resultCount">9</strong> guides available</p>
+      </div>
+
+      <div id="noResults" class="no-results" hidden>
+        <span aria-hidden="true">⌕</span>
+        <h3>No matching diseases found</h3>
+        <p>Try another crop, symptom, or disease name.</p>
+      </div>
+
     <div id="cards" class="grid">
       <article class="card">
+        <div class="card-top">
+          <span class="crop-icon tomato" aria-hidden="true">🍅</span>
+          <span class="status">Fungal</span>
+        </div>
         <h2>Tomato Early Blight</h2>
-        <p><strong>Crop:</strong> Tomato</p>
-        <p><strong>Symptoms:</strong> Dark brown concentric spots on older leaves, yellowing.</p>
-        <p><strong>Treatment:</strong> Remove lower leaves and apply copper fungicide.</p>
+        <p class="crop-name">Tomato · Alternaria leaf spot</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Concentric brown spots and yellowing leaves</span></div>
+        <details>
+          <summary>View disease details</summary>
+          <div class="details-grid">
+            <p><strong>Affected parts</strong>Lower and older leaves, stems, and fruit</p>
+            <p><strong>Symptoms</strong>Dark brown concentric spots, leaf drop, and sunken fruit lesions</p>
+            <p><strong>Conditions</strong>Warm, humid weather and wet foliage</p>
+            <p><strong>Treatment</strong>Remove infected lower leaves and use an approved fungicide</p>
+            <p><strong>Prevention</strong>Rotate crops, mulch soil, improve airflow, and avoid overhead watering</p>
+          </div>
+        </details>
       </article>
       <article class="card">
+        <div class="card-top">
+          <span class="crop-icon potato" aria-hidden="true">🥔</span>
+          <span class="status">Oomycete</span>
+        </div>
         <h2>Potato Late Blight</h2>
-        <p><strong>Crop:</strong> Potato</p>
-        <p><strong>Symptoms:</strong> Water-soaked dark patches and white mold growth.</p>
-        <p><strong>Treatment:</strong> Destroy infected plants and use preventive fungicide.</p>
+        <p class="crop-name">Potato · Oomycete blight</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Water-soaked patches and white mold</span></div>
+        <details>
+          <summary>View disease details</summary>
+          <div class="details-grid">
+            <p><strong>Affected parts</strong>Leaves, stems, and tubers</p>
+            <p><strong>Symptoms</strong>Dark patches, underside mold, stem browning, and tuber rot</p>
+            <p><strong>Conditions</strong>Cool temperatures with high humidity or prolonged leaf wetness</p>
+            <p><strong>Treatment</strong>Remove infected plants and apply preventive fungicide early</p>
+            <p><strong>Prevention</strong>Use certified seed, monitor alerts, rotate fields, and hill tubers</p>
+          </div>
+        </details>
       </article>
       <article class="card">
+        <div class="card-top">
+          <span class="crop-icon rice" aria-hidden="true">🌾</span>
+          <span class="status">Fungal</span>
+        </div>
         <h2>Rice Blast</h2>
-        <p><strong>Crop:</strong> Rice / Paddy</p>
-        <p><strong>Symptoms:</strong> Diamond-shaped lesions with dark borders on leaves.</p>
-        <p><strong>Treatment:</strong> Use resistant varieties and avoid excess nitrogen.</p>
+        <p class="crop-name">Rice / Paddy · Pyricularia blast</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Diamond-shaped lesions with gray centers</span></div>
+        <details>
+          <summary>View disease details</summary>
+          <div class="details-grid">
+            <p><strong>Affected parts</strong>Leaves, nodes, neck, and panicles</p>
+            <p><strong>Symptoms</strong>Diamond lesions with dark borders; infected necks may break</p>
+            <p><strong>Conditions</strong>High humidity, dew, mild temperatures, and dense planting</p>
+            <p><strong>Treatment</strong>Use resistant varieties and fungicide under high disease pressure</p>
+            <p><strong>Prevention</strong>Avoid excess nitrogen and manage spacing and drainage</p>
+          </div>
+        </details>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="crop-icon apple" aria-hidden="true">🍎</span><span class="status">Fungal</span></div>
+        <h2>Apple Scab</h2>
+        <p class="crop-name">Apple · Scab disease</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Olive-green lesions and scabby fruit</span></div>
+        <details><summary>View disease details</summary><div class="details-grid">
+          <p><strong>Affected parts</strong>Leaves, shoots, and fruit</p><p><strong>Symptoms</strong>Dark lesions, distorted leaves, and cracked fruit</p><p><strong>Conditions</strong>Cool, wet spring weather</p><p><strong>Treatment</strong>Remove infected material and use approved protectants</p><p><strong>Prevention</strong>Use resistant cultivars and rake fallen leaves</p>
+        </div></details>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="crop-icon wheat" aria-hidden="true">🌾</span><span class="status">Rust</span></div>
+        <h2>Wheat Leaf Rust</h2>
+        <p class="crop-name">Wheat · Rust disease</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Orange-brown pustules that release powdery spores</span></div>
+        <details><summary>View disease details</summary><div class="details-grid">
+          <p><strong>Affected parts</strong>Leaf blades and leaf sheaths</p><p><strong>Symptoms</strong>Small orange-brown pustules on leaf surfaces</p><p><strong>Conditions</strong>Mild temperatures with dew or light rain</p><p><strong>Treatment</strong>Use a labeled systemic or protective fungicide</p><p><strong>Prevention</strong>Select resistant varieties and manage planting balance</p>
+        </div></details>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="crop-icon cucumber" aria-hidden="true">🥒</span><span class="status">Fungal</span></div>
+        <h2>Cucumber Powdery Mildew</h2>
+        <p class="crop-name">Cucumber · Powdery mildew</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>White powder-like patches on leaves</span></div>
+        <details><summary>View disease details</summary><div class="details-grid">
+          <p><strong>Affected parts</strong>Leaves and young stems</p><p><strong>Symptoms</strong>White patches, yellowing, and leaf browning</p><p><strong>Conditions</strong>Warm days, cool nights, and dense growth</p><p><strong>Treatment</strong>Remove infected leaves and use sulfur or horticultural oil</p><p><strong>Prevention</strong>Improve airflow and avoid overhead irrigation</p>
+        </div></details>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="crop-icon corn" aria-hidden="true">🌽</span><span class="status">Fungal</span></div>
+        <h2>Corn Northern Leaf Blight</h2>
+        <p class="crop-name">Corn / Maize · Turcicum blight</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Large cigar-shaped gray-green lesions</span></div>
+        <details><summary>View disease details</summary><div class="details-grid">
+          <p><strong>Affected parts</strong>Leaves and husks</p><p><strong>Symptoms</strong>Large gray-green or tan lesions that turn brown</p><p><strong>Conditions</strong>Moderate temperatures and prolonged leaf wetness</p><p><strong>Treatment</strong>Use suitable foliar fungicide in high-risk fields</p><p><strong>Prevention</strong>Plant resistant hybrids and rotate crops</p>
+        </div></details>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="crop-icon banana" aria-hidden="true">🍌</span><span class="status">Fusarium</span></div>
+        <h2>Banana Panama Disease</h2>
+        <p class="crop-name">Banana · Fusarium wilt</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Yellowing leaves and brown vascular strands</span></div>
+        <details><summary>View disease details</summary><div class="details-grid">
+          <p><strong>Affected parts</strong>Roots, vascular tissue, pseudostem, and leaves</p><p><strong>Symptoms</strong>Leaf yellowing, wilting, cracking, and vascular browning</p><p><strong>Conditions</strong>Warm soils and contaminated planting material</p><p><strong>Treatment</strong>No reliable cure; remove and isolate infected plants</p><p><strong>Prevention</strong>Use clean material and prevent soil movement</p>
+        </div></details>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="crop-icon chili" aria-hidden="true">🌶️</span><span class="status">Bacterial</span></div>
+        <h2>Chili Bacterial Leaf Spot</h2>
+        <p class="crop-name">Chili / Pepper · Bacterial spot</p>
+        <div class="symptom-preview"><strong>Look for</strong><span>Water-soaked spots with yellow halos</span></div>
+        <details><summary>View disease details</summary><div class="details-grid">
+          <p><strong>Affected parts</strong>Leaves, stems, and fruit</p><p><strong>Symptoms</strong>Dark spots with yellow halos and fruit scarring</p><p><strong>Conditions</strong>Warm, humid weather and rain splash</p><p><strong>Treatment</strong>Remove infected plants and use locally registered copper products</p><p><strong>Prevention</strong>Use clean seed, rotate crops, and sanitize tools</p>
+        </div></details>
       </article>
     </div>
+    </section>
   </main>
+
+  <footer id="about">
+    <div class="footer-brand"><span aria-hidden="true">🌿</span> AgriCare</div>
+    <p>Guidance for identification and education. Consult a local agricultural expert for field diagnosis.</p>
+  </footer>
+
   <script>
     const input = document.getElementById("searchInput");
     const cards = document.querySelectorAll(".card");
-    input.addEventListener("input", () => {
-      const q = input.value.toLowerCase();
-      cards.forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? "block" : "none");
+    const filters = document.querySelectorAll(".filter");
+    const clearButton = document.getElementById("clearSearch");
+    const noResults = document.getElementById("noResults");
+    const resultCount = document.getElementById("resultCount");
+    let activeFilter = "";
+
+    function updateCards() {
+      const query = input.value.trim().toLowerCase();
+      let count = 0;
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const matchesQuery = !query || text.includes(query);
+        const matchesFilter = !activeFilter || activeFilter.split(" ").some(word => text.includes(word));
+        const visible = matchesQuery && matchesFilter;
+        card.hidden = !visible;
+        if (visible) count++;
+      });
+      resultCount.textContent = count;
+      noResults.hidden = count !== 0;
+      clearButton.hidden = !query;
+    }
+
+    input.addEventListener("input", updateCards);
+    clearButton.addEventListener("click", () => {
+      input.value = "";
+      updateCards();
+      input.focus();
     });
+    filters.forEach(button => button.addEventListener("click", () => {
+      filters.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      activeFilter = button.dataset.filter;
+      updateCards();
+    }));
   </script>
 </body>
 </html>

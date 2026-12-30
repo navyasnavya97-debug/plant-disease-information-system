@@ -22,6 +22,78 @@
     "pathogen": "Magnaporthe oryzae",
     "symptoms": ["diamond lesions", "gray center", "neck rot"],
     "treatment": "Use resistant varieties and avoid excess nitrogen."
+  },
+  {
+    "id": 4,
+    "crop": "Apple",
+    "disease": "Apple Scab",
+    "pathogen": "Venturia inaequalis",
+    "syndrome": "Scab disease",
+    "affected_parts": ["leaves", "young shoots", "fruit"],
+    "symptoms": ["olive-green lesions", "scabby fruit patches", "leaf distortion", "cracked fruit"],
+    "conditions": "Cool, wet spring weather.",
+    "treatment": "Remove infected material and use approved fungicide protectants.",
+    "prevention": "Use resistant cultivars, prune for airflow, and rake fallen leaves."
+  },
+  {
+    "id": 5,
+    "crop": "Wheat",
+    "disease": "Leaf Rust",
+    "pathogen": "Puccinia triticina",
+    "syndrome": "Rust disease",
+    "affected_parts": ["leaf blades", "leaf sheaths"],
+    "symptoms": ["orange-brown pustules", "powdery spores"],
+    "conditions": "Mild temperatures with dew or frequent light rain.",
+    "treatment": "Apply a labeled fungicide when infection reaches threshold levels.",
+    "prevention": "Use resistant varieties and balanced crop management."
+  },
+  {
+    "id": 6,
+    "crop": "Cucumber",
+    "disease": "Powdery Mildew",
+    "pathogen": "Podosphaera xanthii",
+    "syndrome": "Powdery mildew",
+    "affected_parts": ["leaves", "young stems"],
+    "symptoms": ["white powder-like patches", "yellowing", "leaf browning"],
+    "conditions": "Warm days and cool nights in dense growth.",
+    "treatment": "Remove infected leaves and use an approved fungicide or horticultural oil.",
+    "prevention": "Improve airflow, avoid overhead irrigation, and rotate crops."
+  },
+  {
+    "id": 7,
+    "crop": "Corn",
+    "disease": "Northern Leaf Blight",
+    "pathogen": "Exserohilum turcicum",
+    "syndrome": "Turcicum leaf blight",
+    "affected_parts": ["leaves", "husks"],
+    "symptoms": ["cigar-shaped gray-green lesions", "brown lesions"],
+    "conditions": "Moderate temperatures, high humidity, and prolonged leaf wetness.",
+    "treatment": "Apply a suitable foliar fungicide in high-risk susceptible fields.",
+    "prevention": "Plant resistant hybrids and rotate with non-host crops."
+  },
+  {
+    "id": 8,
+    "crop": "Banana",
+    "disease": "Panama Disease",
+    "pathogen": "Fusarium oxysporum f. sp. cubense",
+    "syndrome": "Fusarium wilt",
+    "affected_parts": ["roots", "vascular tissue", "pseudostem", "leaves"],
+    "symptoms": ["leaf yellowing", "wilting", "pseudostem cracking", "brown vascular strands"],
+    "conditions": "Warm soils and contaminated planting material or equipment.",
+    "treatment": "Remove and isolate infected plants; no reliable cure exists.",
+    "prevention": "Use clean planting material and resistant varieties."
+  },
+  {
+    "id": 9,
+    "crop": "Chili",
+    "disease": "Bacterial Leaf Spot",
+    "pathogen": "Xanthomonas species",
+    "syndrome": "Bacterial spot",
+    "affected_parts": ["leaves", "stems", "fruit"],
+    "symptoms": ["water-soaked spots", "dark lesions", "yellow halos", "fruit scars"],
+    "conditions": "Warm, humid weather and rain splash or contaminated seed.",
+    "treatment": "Remove infected plants and use locally registered copper products.",
+    "prevention": "Use clean seed, rotate crops, and sanitize tools."
   }
 ]
 
